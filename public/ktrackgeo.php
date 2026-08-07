@@ -36,8 +36,10 @@ if (!defined('KTG_PASSWORD_HASH')) { define('KTG_PASSWORD_HASH', ''); }
 if (!defined('KTG_LOG_DIR'))       { define('KTG_LOG_DIR', __DIR__); }
 // 何か月分を残すか。過ぎたものは自動で消す（際限なく増えると必ず読めなくなる）。
 if (!defined('KTG_KEEP_MONTHS'))   { define('KTG_KEEP_MONTHS', 24); }
-// サーバー間で呼ぶときの合鍵（go.php のようにIP・UAを代理で渡す用途）。
-if (!defined('KTG_INTERNAL_KEY'))  { define('KTG_INTERNAL_KEY', 'kurage-track-v1'); }
+// サーバー間で呼ぶときの合鍵（転送ページからIP・UAを代理で渡す用途）。
+// **既定は空**にしておくこと。値を配ると全設置先で同じ鍵になり、
+// 任意のIP・UAで計測を偽装できてしまう。使う場合は設置ごとに生成する。
+if (!defined('KTG_INTERNAL_KEY'))  { define('KTG_INTERNAL_KEY', ''); }
 if (!defined('KTG_TITLE'))         { define('KTG_TITLE', 'アクセス解析'); }
 // 自サイトのホスト名（カンマ区切り）。参照元の集計で「サイト内の移動」と
 // 「外に見つけてもらった流入」を分けるのに使う。混ぜると外部流入が埋もれる。
