@@ -1,0 +1,9 @@
+# 環境ごとの設定と実データ
+public/ktrackgeo_config.php
+public/ktg_data/*
+!public/ktg_data/.htaccess
+demo/ktg_data/
+outputs/
+*.log
+.st_salt
+.ktg_salt
