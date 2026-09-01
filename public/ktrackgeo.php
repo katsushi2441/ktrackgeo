@@ -605,6 +605,19 @@ if (basename((string)(isset($_SERVER['SCRIPT_FILENAME']) ? $_SERVER['SCRIPT_FILE
 
 // (B) 管理画面
 if (isset($_GET['dashboard'])) {
+    // 通常の導入では管理画面の閲覧は記録しない（自分の閲覧で数字が濁るため）。
+    // ただしデモサイトは「訪問者が見るページ＝管理画面」なので、設定で明示した
+    // ときだけ1件記録する。これが無いとデモの数字が公開日から永遠に増えない
+    // （2026-08-07で止まって見えた実障害。計測自体は正常だった）。
+    if (defined('KTG_LOG_DASHBOARD_VIEWS') && KTG_LOG_DASHBOARD_VIEWS) {
+        $u = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://')
+           . (isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '')
+           . (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '');
+        ktg_write(ktg_visitor_id(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : ''),
+            $u, isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '',
+            isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '',
+            'デモ管理画面');
+    }
     require __DIR__ . '/ktrackgeo_dashboard.php';
     exit;
 }
