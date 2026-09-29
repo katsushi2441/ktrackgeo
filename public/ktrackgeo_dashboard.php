@@ -253,7 +253,7 @@ function ktg_delta($now, $before) {
 <p class="foot">対象期間 <?php echo ktg_h($ranges[$range]); ?>　／　読み取った行数 <?php echo number_format($a['lines']); ?>　／
   IPは保存していません（訪問者の区別にはハッシュを使用）</p>
 </main>
-<?php if (($_SERVER['HTTP_HOST'] ?? '') === 'proto.exbridge.jp'): ?><p style="text-align:center;font-size:13px;margin:14px 0;color:#5d6b7a">これはデモです。<a href="https://kappstore.exbridge.jp/app.php?id=48ca584977698dcc&amp;ref=ktrackgeo" target="_blank" rel="noopener">この製品をオンプレミスで導入する（商品ページ）</a></p><?php endif; ?>
+<?php if (($_SERVER['HTTP_HOST'] ?? '') === 'proto.exbridge.jp'): ?><p style="text-align:center;font-size:13px;margin:14px 0;color:#5d6b7a">これはデモです。<a href="https://kappstore.exbridge.jp/app.php?id=48ca584977698dcc&amp;ref=ktrackgeo" target="_blank" rel="noopener">この製品をオンプレミスで導入する（商品ページ）</a></p><script src=https://kurage.exbridge.jp/partner-bar.js defer></script><?php endif; ?>
 </body></html>
 <?php
 
