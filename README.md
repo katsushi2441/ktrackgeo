@@ -31,10 +31,12 @@ AI検索経由の流入を気にしていても、測る道具がない。ここ
 | | 拾えるもの | 置き方 |
 |---|---|---|
 | **JSタグ** | 人のアクセス | 静的HTMLでも使える |
-| **PHP同梱** | 人＋**AIクローラー** | ページ先頭で `require_once` |
+| **PHP同梱** | 人＋**AIクローラー** | ページ先頭で `require_once`、または `ktrackgeo_bot_prepend.php` を `auto_prepend_file` で全ページに |
+| **静的HTMLの入口** | **AIクローラー** | `ktrackgeo_bot_gate.php` ＋ `.htaccess` の書き換え（`htaccess-bot-gate.example`） |
 
-**AIクローラーを測るには PHP同梱が要ります。**クローラーは JavaScript を実行しないため、
-タグ方式では原理的に拾えません。静的HTMLだけのサイトでは、AIの訪問は測れません。
+**AIクローラーはタグでは拾えません。**クローラーは JavaScript を実行しないためです。
+静的HTMLのサイトでは、`.htaccess` でクローラーの訪問だけを `ktrackgeo_bot_gate.php` に回し、
+記録してから元の HTML を返します（人のアクセスは通らない）。
 
 ## 構成
 
@@ -43,6 +45,8 @@ AI検索経由の流入を気にしていても、測る道具がない。ここ
 | `public/ktrackgeo.php` | 計測エンドポイント・PHP同梱・画面の入口 |
 | `public/ktrackgeo_dashboard.php` | 画面 |
 | `public/ktrackgeo_geo.php` | GEO診断（生成AIを使いません） |
+| `public/ktrackgeo_bot_gate.php` | 静的HTMLを読みに来たAIクローラーを記録（`.htaccess` の書き換えから。`htaccess-bot-gate.example`） |
+| `public/ktrackgeo_bot_prepend.php` | PHPのページ全部でAIクローラーを記録（`auto_prepend_file`） |
 | `public/ktrackgeo_config.php` | 設置する人が作る設定ファイル |
 
 ## 動作要件

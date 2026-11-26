@@ -43,13 +43,12 @@ document.head.appendChild(s)})();</script>
 ## 4. AIクローラーの計測を入れる
 
 **手順3だけでは GPTBot や ClaudeBot は測れません。**クローラーは JavaScript を
-実行しないためです。PHPのページなら、ファイルの**一番上**に入れます。
+実行しないので、サーバー側で記録します。
 
-```php
-<?php require_once __DIR__ . '/ktrackgeo.php'; ?>
-```
+- **静的HTMLのサイト**: `ktrackgeo_bot_gate.php` を `ktrackgeo.php` と同じフォルダに置き、サイトの一番上の `.htaccess` に `htaccess-bot-gate.example` の書き換えを足す。クローラーが `.html` を開いたときだけ記録してから元の HTML を返す（人は通らない）
+- **PHPのサイト**: ページの一番上に `<?php require_once __DIR__ . '/ktrackgeo.php'; ?>`、または `ktrackgeo_bot_prepend.php` を `auto_prepend_file` で全ページに読み込ませる
 
-静的HTMLのみのサイトでは、AIクローラーは測れません。
+手順と確認（クローラーのふりをした curl）は `skills/ktrackgeo-install/SKILL.md` の手順5を見てください。
 
 ## 5. 確認
 
@@ -64,5 +63,5 @@ document.head.appendChild(s)})();</script>
 | 画面が真っ白 | PHPを7.4以上にする（レンタルサーバーの設定画面） |
 | 文字が化ける | `.htaccess` に `AddDefaultCharset UTF-8` |
 | 数字が増えない | タグのURLを確認。開発者ツールで404が出ていないか |
-| AIが0件のまま | 手順4が入っていない／静的HTMLのみ |
+| AIが0件のまま | 手順4が入っていない。静的HTMLなら GPTBot のふりをした curl で `.htaccess` が効いているか確かめる |
 | 外部流入が多すぎる | `KTG_OWN_HOSTS` が未設定 |

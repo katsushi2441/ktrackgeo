@@ -21,6 +21,8 @@ Codex は `AGENTS.md` を読みます。2枚は同じ内容です。）
 診断  ktrackgeo_geo.php        AIに読まれる状態か（生成AIを使わない）
 実測  ktrackgeo.php            実際に誰が来たか（人／AI／検索エンジン）
 画面  ktrackgeo_dashboard.php  両方を並べて見る
+AI    ktrackgeo_bot_gate.php   静的HTMLを読みに来たAIクローラーを記録（.htaccess の書き換えから。htaccess-bot-gate.example）
+      ktrackgeo_bot_prepend.php PHPのページ全部でAIクローラーを記録（auto_prepend_file）
 ```
 
 ## 設計上、勝手に変えてはいけないこと

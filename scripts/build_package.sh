@@ -9,7 +9,7 @@ NAME="ktrackgeo-vwork-$(date +%Y%m%d)"
 OUT="outputs/$NAME"
 rm -rf "$OUT" "outputs/${NAME}.zip"
 mkdir -p "$OUT/public/ktg_data" "$OUT/scripts" "$OUT/skills"
-for f in ktrackgeo.php ktrackgeo_dashboard.php ktrackgeo_geo.php ktrackgeo_config.php.example; do
+for f in ktrackgeo.php ktrackgeo_dashboard.php ktrackgeo_geo.php ktrackgeo_bot_gate.php ktrackgeo_bot_prepend.php htaccess-bot-gate.example ktrackgeo_config.php.example; do
   cp "public/$f" "$OUT/public/$f"
 done
 cp public/ktg_data/.htaccess "$OUT/public/ktg_data/.htaccess"
